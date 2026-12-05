@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cement Bag Guard: judge panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f4f5f7;color:#1d232b}
+ header{background:#1f2a37;color:#fff;padding:16px 24px}
+ header h1{margin:0;font-size:22px} header p{margin:4px 0 0;opacity:.8;font-size:14px}
+ main{display:grid;grid-template-columns:330px 1fr;gap:20px;padding:20px 24px}
+ .card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+ label{display:block;font-size:14px;margin:12px 0 4px} .row{display:flex;align-items:center;gap:10px}
+ input[type=range]{flex:1} .val{width:48px;text-align:right;font-weight:600}
+ button{font-size:15px;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;margin-top:14px}
+ #run{background:#e8590c;color:#fff;width:100%} #rand{background:#e9ecef;width:100%}
+ .big{display:flex;gap:14px;flex-wrap:wrap} .stat{background:#f1f3f5;border-radius:8px;padding:10px 14px;min-width:120px}
+ .stat b{display:block;font-size:26px} .ok{color:#2b8a3e} .bad{color:#c92a2a}
+ table{border-collapse:collapse;width:100%;font-size:13px} td,th{padding:5px 6px;border-bottom:1px solid #eee;text-align:left}
+ .rev{background:#fff4e6} .high{color:#c92a2a;font-weight:600} video{width:100%;border-radius:8px;background:#000}
+ progress{width:100%} small{color:#666}
+</style></head><body>
+<header><h1>Cement Bag Guard: judge panel</h1>
+<p>Set the numbers, press Run. We film a pretend storehouse with 2 CCTV cameras, then the counter watches only the video and tells you what it saw.</p></header>
+<main>
+<section class="card">
+ <label>Bags in the store at the start (Kaya's stock record)</label>
+ <div class="row"><input type="range" id="opening_stock" min="10" max="500" value="200"><span class="val" id="v_opening_stock"></span></div>
+ <label>Bags taken out (secret: the counter is not told)</label>
+ <div class="row"><input type="range" id="bags_out" min="0" max="60" value="14"><span class="val" id="v_bags_out"></span></div>
+ <label>Bags brought back in</label>
+ <div class="row"><input type="range" id="bags_returned" min="0" max="5" value="1"><span class="val" id="v_bags_returned"></span></div>
+ <label>Trips where one worker carries 2 bags</label>
+ <div class="row"><input type="range" id="double_carry_trips" min="0" max="10" value="2"><span class="val" id="v_double_carry_trips"></span></div>
+ <label>People walking in and out with no bag (must not count)</label>
+ <div class="row"><input type="range" id="empty_walkers" min="0" max="6" value="2"><span class="val" id="v_empty_walkers"></span></div>
+ <label><input type="checkbox" id="after_hours" checked> Some bags leave after 7 PM (theft risk)</label>
+ <label><input type="checkbox" id="camera_glitch" checked> Camera 2 loses its picture for 5 seconds</label>
+ <button id="rand">🎲 Randomise everything</button>
+ <button id="run">▶ Run</button>
+ <p id="msg"></p><progress id="prog" value="0" max="1" hidden></progress>
+ <small>Longer runs take longer: about 1 minute for 15 bags.</small>
+</section>
+<section>
+ <div class="card" id="out" hidden>
+  <div class="big" id="stats"></div>
+  <h3>The two CCTV views and the live count</h3>
+  <video id="vid" controls></video>
+  <h3>System log (each line cites camera and frame)</h3>
+  <table id="evt"></table>
+  <h3>Alerts (sent to Telegram when set up)</h3>
+  <table id="alr"></table>
+  <h3>Score against the true answer</h3>
+  <table id="score"></table>
+ </div>
+</section>
+</main>
+<script>
+const ids=["opening_stock","bags_out","bags_returned","double_carry_trips","empty_walkers"];
+ids.forEach(i=>{const e=document.getElementById(i),v=document.getElementById("v_"+i);const f=()=>v.textContent=e.value;e.oninput=f;f();});
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+document.getElementById("rand").onclick=()=>{
+ const s=R(20,400); set("opening_stock",s); set("bags_out",R(1,Math.min(40,s))); set("bags_returned",R(0,3));
+ set("double_carry_trips",R(0,5)); set("empty_walkers",R(0,4));
+ after_hours.checked=Math.random()<.5; camera_glitch.checked=Math.random()<.5;};
+function set(i,v){const e=document.getElementById(i);e.value=v;e.oninput();}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+document.getElementById("run").onclick=async()=>{
+ const p={}; ids.forEach(i=>p[i]=+document.getElementById(i).value);
+ p.after_hours=after_hours.checked; p.camera_glitch=camera_glitch.checked;
+ const r=await fetch("/run",{method:"POST",body:JSON.stringify(p)}); const j=await r.json();
+ if(!r.ok){msg.textContent=j.error;return;} poll();};
+async function poll(){
+ const s=await (await fetch("/status")).json(); prog.hidden=!s.busy; prog.value=s.progress;
+ msg.textContent=s.error||(s.busy?s.stage:""); if(s.busy){setTimeout(poll,700);return;}
+ if(s.result) show(s.result);}
+function show(r){
+ out.hidden=false; const t=r.report.true, y=r.report.system;
+ const m=(a,b)=>a===b?"ok":"bad";
+ stats.innerHTML=`<div class="stat">Start<b>${t.opening}</b></div>
+ <div class="stat">Out: true / system<b class="${m(t.out,y.out)}">${t.out} / ${y.out}</b></div>
+ <div class="stat">In: true / system<b class="${m(t.in,y.in)}">${t.in} / ${y.in}</b></div>
+ <div class="stat">Left: true / system<b class="${m(t.closing,y.closing)}">${t.closing} / ${y.closing}</b></div>
+ <div class="stat">Need a human check<b>${r.report.flagged_for_review_total}</b></div>
+ <div class="stat">Time to process<b>${r.summary.processing_seconds}s</b></div>`;
+ vid.src=r.video+"?t="+Date.now();
+ evt.innerHTML="<tr><th>Time</th><th>Move</th><th>Bags</th><th>Confidence</th><th>Proof</th><th>Stock after</th><th>Why</th></tr>"+
+  r.events.map(e=>`<tr class="${e.needs_review?"rev":""}"><td>${e.time.slice(11,19)}${e.after_hours?" 🌙":""}</td><td>${e.direction}</td><td>${e.bags}</td><td>${e.confidence}${e.needs_review?" ⚠️ check":""}</td><td>${e.sources.map(s=>esc(s.camera+" frame "+s.frame)).join("<br>")}</td><td>${e.stock_after}</td><td><small>${e.reasons.map(esc).join("<br>")}</small></td></tr>`).join("");
+ alr.innerHTML=r.alerts.map(a=>`<tr><td>${a.time.slice(11,19)}</td><td class="${a.level=="high"?"high":""}">${a.level}</td><td>${esc(a.message).replace(/\n/g,"<br>")}</td><td><small>telegram: ${esc(a.telegram)}</small></td></tr>`).join("");
+ score.innerHTML="<tr><th>True time</th><th>Move</th><th>True bags</th><th>System bags</th><th>Result</th></tr>"+
+  r.report.rows.map(x=>`<tr><td>${(x.true_time||x.system_time||"").slice(11,19)}</td><td>${x.direction}</td><td>${x.true_bags}</td><td>${x.system_bags}</td><td class="${x.result=="correct"?"ok":"bad"}">${x.result}${x.needs_review?" (flagged)":""}</td></tr>`).join("");}
+poll();
+</script></body></html>

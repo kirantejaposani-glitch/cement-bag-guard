@@ -1,0 +1,477 @@
+{
+ "total": {
+  "scenarios": 20,
+  "stock_correct": 18,
+  "events_true": 306,
+  "events_correct": 304,
+  "bags_out_true": 331,
+  "bags_out_system": 330,
+  "mistakes": 3,
+  "mistakes_flagged": 1,
+  "flagged_total": 23,
+  "video_seconds": 1929.0,
+  "processing_seconds": 72.0
+ },
+ "rows": [
+  {
+   "seed": 200,
+   "true": {
+    "opening": 63,
+    "out": 9,
+    "in": 0,
+    "closing": 54
+   },
+   "system": {
+    "opening": 63,
+    "out": 9,
+    "in": 0,
+    "closing": 54
+   },
+   "stock_matches": true,
+   "events_true": 8,
+   "events_correct": 8,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 1,
+   "video_s": 70.0,
+   "processing_s": 3.0
+  },
+  {
+   "seed": 201,
+   "true": {
+    "opening": 74,
+    "out": 25,
+    "in": 2,
+    "closing": 51
+   },
+   "system": {
+    "opening": 74,
+    "out": 25,
+    "in": 2,
+    "closing": 51
+   },
+   "stock_matches": true,
+   "events_true": 24,
+   "events_correct": 24,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 5,
+   "video_s": 131.6,
+   "processing_s": 6.0
+  },
+  {
+   "seed": 202,
+   "true": {
+    "opening": 237,
+    "out": 23,
+    "in": 3,
+    "closing": 217
+   },
+   "system": {
+    "opening": 237,
+    "out": 23,
+    "in": 2,
+    "closing": 216
+   },
+   "stock_matches": false,
+   "events_true": 23,
+   "events_correct": 22,
+   "mistakes": 1,
+   "mistakes_flagged": 0,
+   "flagged_total": 2,
+   "video_s": 137.3,
+   "processing_s": 5.8
+  },
+  {
+   "seed": 203,
+   "true": {
+    "opening": 86,
+    "out": 4,
+    "in": 3,
+    "closing": 85
+   },
+   "system": {
+    "opening": 86,
+    "out": 4,
+    "in": 3,
+    "closing": 85
+   },
+   "stock_matches": true,
+   "events_true": 5,
+   "events_correct": 5,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 0,
+   "video_s": 42.6,
+   "processing_s": 1.9
+  },
+  {
+   "seed": 204,
+   "true": {
+    "opening": 243,
+    "out": 30,
+    "in": 0,
+    "closing": 213
+   },
+   "system": {
+    "opening": 243,
+    "out": 30,
+    "in": 0,
+    "closing": 213
+   },
+   "stock_matches": true,
+   "events_true": 26,
+   "events_correct": 26,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 0,
+   "video_s": 144.5,
+   "processing_s": 5.3
+  },
+  {
+   "seed": 205,
+   "true": {
+    "opening": 262,
+    "out": 18,
+    "in": 0,
+    "closing": 244
+   },
+   "system": {
+    "opening": 262,
+    "out": 18,
+    "in": 0,
+    "closing": 244
+   },
+   "stock_matches": true,
+   "events_true": 14,
+   "events_correct": 14,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 0,
+   "video_s": 96.5,
+   "processing_s": 3.2
+  },
+  {
+   "seed": 206,
+   "true": {
+    "opening": 44,
+    "out": 5,
+    "in": 2,
+    "closing": 41
+   },
+   "system": {
+    "opening": 44,
+    "out": 5,
+    "in": 2,
+    "closing": 41
+   },
+   "stock_matches": true,
+   "events_true": 5,
+   "events_correct": 5,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 0,
+   "video_s": 40.1,
+   "processing_s": 1.5
+  },
+  {
+   "seed": 207,
+   "true": {
+    "opening": 299,
+    "out": 24,
+    "in": 1,
+    "closing": 276
+   },
+   "system": {
+    "opening": 299,
+    "out": 24,
+    "in": 1,
+    "closing": 276
+   },
+   "stock_matches": true,
+   "events_true": 20,
+   "events_correct": 20,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 2,
+   "video_s": 118.9,
+   "processing_s": 4.3
+  },
+  {
+   "seed": 208,
+   "true": {
+    "opening": 182,
+    "out": 19,
+    "in": 1,
+    "closing": 164
+   },
+   "system": {
+    "opening": 182,
+    "out": 19,
+    "in": 1,
+    "closing": 164
+   },
+   "stock_matches": true,
+   "events_true": 20,
+   "events_correct": 20,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 1,
+   "video_s": 138.8,
+   "processing_s": 4.9
+  },
+  {
+   "seed": 209,
+   "true": {
+    "opening": 51,
+    "out": 8,
+    "in": 2,
+    "closing": 45
+   },
+   "system": {
+    "opening": 51,
+    "out": 7,
+    "in": 3,
+    "closing": 47
+   },
+   "stock_matches": false,
+   "events_true": 10,
+   "events_correct": 9,
+   "mistakes": 2,
+   "mistakes_flagged": 1,
+   "flagged_total": 4,
+   "video_s": 65.4,
+   "processing_s": 2.4
+  },
+  {
+   "seed": 210,
+   "true": {
+    "opening": 236,
+    "out": 3,
+    "in": 3,
+    "closing": 236
+   },
+   "system": {
+    "opening": 236,
+    "out": 3,
+    "in": 3,
+    "closing": 236
+   },
+   "stock_matches": true,
+   "events_true": 5,
+   "events_correct": 5,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 1,
+   "video_s": 37.1,
+   "processing_s": 1.5
+  },
+  {
+   "seed": 211,
+   "true": {
+    "opening": 222,
+    "out": 26,
+    "in": 1,
+    "closing": 197
+   },
+   "system": {
+    "opening": 222,
+    "out": 26,
+    "in": 1,
+    "closing": 197
+   },
+   "stock_matches": true,
+   "events_true": 27,
+   "events_correct": 27,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 0,
+   "video_s": 150.6,
+   "processing_s": 5.3
+  },
+  {
+   "seed": 212,
+   "true": {
+    "opening": 242,
+    "out": 22,
+    "in": 0,
+    "closing": 220
+   },
+   "system": {
+    "opening": 242,
+    "out": 22,
+    "in": 0,
+    "closing": 220
+   },
+   "stock_matches": true,
+   "events_true": 17,
+   "events_correct": 17,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 1,
+   "video_s": 116.9,
+   "processing_s": 3.9
+  },
+  {
+   "seed": 213,
+   "true": {
+    "opening": 117,
+    "out": 16,
+    "in": 1,
+    "closing": 102
+   },
+   "system": {
+    "opening": 117,
+    "out": 16,
+    "in": 1,
+    "closing": 102
+   },
+   "stock_matches": true,
+   "events_true": 15,
+   "events_correct": 15,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 2,
+   "video_s": 85.9,
+   "processing_s": 3.1
+  },
+  {
+   "seed": 214,
+   "true": {
+    "opening": 221,
+    "out": 16,
+    "in": 2,
+    "closing": 207
+   },
+   "system": {
+    "opening": 221,
+    "out": 16,
+    "in": 2,
+    "closing": 207
+   },
+   "stock_matches": true,
+   "events_true": 13,
+   "events_correct": 13,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 1,
+   "video_s": 92.5,
+   "processing_s": 3.3
+  },
+  {
+   "seed": 215,
+   "true": {
+    "opening": 62,
+    "out": 23,
+    "in": 2,
+    "closing": 41
+   },
+   "system": {
+    "opening": 62,
+    "out": 23,
+    "in": 2,
+    "closing": 41
+   },
+   "stock_matches": true,
+   "events_true": 25,
+   "events_correct": 25,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 0,
+   "video_s": 137.2,
+   "processing_s": 4.9
+  },
+  {
+   "seed": 216,
+   "true": {
+    "opening": 146,
+    "out": 23,
+    "in": 1,
+    "closing": 124
+   },
+   "system": {
+    "opening": 146,
+    "out": 23,
+    "in": 1,
+    "closing": 124
+   },
+   "stock_matches": true,
+   "events_true": 19,
+   "events_correct": 19,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 1,
+   "video_s": 123.4,
+   "processing_s": 4.4
+  },
+  {
+   "seed": 217,
+   "true": {
+    "opening": 186,
+    "out": 10,
+    "in": 1,
+    "closing": 177
+   },
+   "system": {
+    "opening": 186,
+    "out": 10,
+    "in": 1,
+    "closing": 177
+   },
+   "stock_matches": true,
+   "events_true": 9,
+   "events_correct": 9,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 1,
+   "video_s": 60.9,
+   "processing_s": 2.1
+  },
+  {
+   "seed": 218,
+   "true": {
+    "opening": 193,
+    "out": 8,
+    "in": 0,
+    "closing": 185
+   },
+   "system": {
+    "opening": 193,
+    "out": 8,
+    "in": 0,
+    "closing": 185
+   },
+   "stock_matches": true,
+   "events_true": 4,
+   "events_correct": 4,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 0,
+   "video_s": 42.5,
+   "processing_s": 1.6
+  },
+  {
+   "seed": 219,
+   "true": {
+    "opening": 214,
+    "out": 19,
+    "in": 0,
+    "closing": 195
+   },
+   "system": {
+    "opening": 214,
+    "out": 19,
+    "in": 0,
+    "closing": 195
+   },
+   "stock_matches": true,
+   "events_true": 17,
+   "events_correct": 17,
+   "mistakes": 0,
+   "mistakes_flagged": 0,
+   "flagged_total": 1,
+   "video_s": 96.3,
+   "processing_s": 3.6
+  }
+ ]
+}
