@@ -347,8 +347,9 @@ class ZoneMerger:
             bags = best.bags
             conf = min(0.7, best.confidence)
             reasons.append(f"cameras disagree on number of bags ({a.camera}: {a.bags}, {b.camera}: {b.bags}); used {best.camera}")
-        reasons += [f"{x.camera}: {r}" for x in (a, b) for r in x.reasons]
         conf = round(conf, 2)
+        if conf < self.review_below or a.bags != b.bags:
+            reasons += [f"{x.camera}: {r}" for x in (a, b) for r in x.reasons]
         return ZoneEvent(a.direction, bags, min(a.time_s, b.time_s), conf, conf < self.review_below, reasons,
                          [self._src(a), self._src(b)])
 

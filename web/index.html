@@ -72,7 +72,9 @@ async function poll(){
  msg.textContent=s.error||(s.busy?s.stage:""); if(s.busy){setTimeout(poll,700);return;}
  if(s.result) show(s.result);}
 function show(r){
- out.hidden=false; const t=r.report.true, y=r.report.system;
+ out.hidden=false;
+ if(r.params){ids.forEach(i=>{if(r.params[i]!==undefined)set(i,r.params[i]);});
+  after_hours.checked=!!r.params.after_hours; camera_glitch.checked=!!r.params.camera_glitch;} const t=r.report.true, y=r.report.system;
  const m=(a,b)=>a===b?"ok":"bad";
  stats.innerHTML=`<div class="stat">Start<b>${t.opening}</b></div>
  <div class="stat">Out: true / system<b class="${m(t.out,y.out)}">${t.out} / ${y.out}</b></div>

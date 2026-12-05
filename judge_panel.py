@@ -40,7 +40,7 @@ def _job(params):
                                annotate_path=os.path.join(folder, "annotated.mp4"),
                                log=log.append, progress=lambda f: STATE.update(progress=f))
         rep = ev.evaluate(folder, run_id=summary["run_id"], ledger=led)
-        STATE["result"] = {"seed": seed, "video": f"/video/scenario_{seed}", "summary": summary, "report": rep,
+        STATE["result"] = {"seed": seed, "params": params, "video": f"/video/scenario_{seed}", "summary": summary, "report": rep,
                            "events": led.events(summary["run_id"]), "alerts": led.alerts(summary["run_id"])}
         STATE.update(stage="done", progress=1.0)
     except Exception as e:
